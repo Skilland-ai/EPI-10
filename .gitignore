@@ -1,0 +1,4 @@
+# Accesos y secretos: nunca al repo (es público)
+05_scratch/**/accesos*
+**/.env
+**/.env.*
