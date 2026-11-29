@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planta de EPI10 en AWS · vista de pájaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- Sora desde Google Fonts para verlo en el navegador; render.sh usa las fuentes locales de la skill. -->
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens Skilland (claro) ===== */
+:root{
+  --ink:#0B1B3D; --ink-2:#1F4171; --body:#23304F; --body-2:#46506A; --muted:#68718A;
+  --sky:#4DA9D9; --sky-soft:#D6E8F2;
+  --accent:#D5A749; --accent-ink:#8A6A1E;
+  --paper:#FFFFFF; --paper-2:#F4F5F8; --rule:#E1E5EC; --hair:rgba(11,27,61,.18);
+  --card-ink:#0B1B3D; --card-ink-sub:#B6C4DE;
+  --font:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+/* ===== Tokens Skilland (oscuro) ===== */
+:root[data-theme="dark"]{
+  --ink:#E8EDF7; --ink-2:#B6C4DE; --body:#D3DBEC; --body-2:#B6C4DE; --muted:#A8B6D0;
+  --sky:#6BB8E2; --sky-soft:#1B3355;
+  --accent:#E2BC6A; --accent-ink:#E2BC6A;
+  --paper:#0B1B3D; --paper-2:#11254D; --rule:#24396A; --hair:rgba(255,255,255,.18);
+  --card-ink:#1F4171; --card-ink-sub:#C9D3E8;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#E8EDF7; --ink-2:#B6C4DE; --body:#D3DBEC; --body-2:#B6C4DE; --muted:#A8B6D0;
+    --sky:#6BB8E2; --sky-soft:#1B3355;
+    --accent:#E2BC6A; --accent-ink:#E2BC6A;
+    --paper:#0B1B3D; --paper-2:#11254D; --rule:#24396A; --hair:rgba(255,255,255,.18);
+    --card-ink:#1F4171; --card-ink-sub:#C9D3E8;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper-2);font-family:var(--font);-webkit-font-smoothing:antialiased}
+body{padding:24px}
+
+/* ===== Marco de la figura ===== */
+.dg{max-width:1200px;margin:0 auto;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:22px 22px 18px}
+.dg .kick{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.dg .kick::before{content:"";width:24px;height:4px;background:var(--accent)}
+.dg .ttl{font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:8px 0 16px;line-height:1.2}
+.dg svg{display:block;width:100%;height:auto}
+
+/* ===== Componentes SVG ===== */
+.arq{font-family:var(--font)}
+.arq .mid{text-anchor:middle}
+.arq .end{text-anchor:end}
+/* actores */
+.arq .pill{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.arq .pt{font-weight:600;font-size:18px;fill:var(--ink)}
+/* flechas */
+.arq .ln{fill:none;stroke:var(--ink);stroke-width:2.2}
+.arq .ln-d{fill:none;stroke:var(--ink-2);stroke-width:1.8;stroke-dasharray:6 5}
+.arq .ah{fill:var(--ink)} .arq .ahm{fill:var(--ink-2)}
+.arq .lab{font-weight:600;font-size:14px;fill:var(--ink-2)}
+.arq .lab-bg{fill:var(--paper)} /* rect opcional bajo una etiqueta que tenga que cruzar una línea */
+/* fronteras */
+.arq .zone{font-weight:800;font-size:13px;letter-spacing:.14em;fill:var(--ink-2)}
+.arq .srv{fill:none;stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:7 6}
+/* tarjeta clara (a medida) */
+.arq .n-own{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+/* tarjeta del cliente (sus datos o su herramienta) */
+.arq .n-cli{fill:var(--sky-soft);stroke:var(--ink);stroke-width:1.6}
+.arq .tt{font-weight:700;font-size:27px;letter-spacing:-.02em;fill:var(--ink)}
+.arq .st{font-weight:500;font-size:14.5px;fill:var(--body-2)}
+.arq .hair{stroke:var(--hair);stroke-width:1.2}
+.arq .it{font-weight:500;font-size:16.5px;fill:var(--body)}
+.arq .dot{fill:var(--accent)}
+/* tarjeta oscura (pieza propia, kit) */
+.arq .n-kit{fill:var(--card-ink)}
+.arq .tw{font-weight:700;font-size:25px;letter-spacing:-.02em;fill:#fff}
+.arq .sw{font-weight:500;font-size:14px;fill:var(--card-ink-sub)}
+.arq .chip{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.28);stroke-width:1.2}
+.arq .chip.acc{fill:rgba(213,167,73,.1);stroke:var(--accent);stroke-width:2.2}
+.arq .cw{font-weight:500;font-size:15.5px;fill:#fff}
+/* etiquetas de propiedad */
+.arq .tag-kit{fill:var(--accent)}
+.arq .tag-kit-t{font-weight:800;font-size:12.5px;letter-spacing:.13em;fill:#0B1B3D}
+.arq .tag-own{fill:none;stroke:var(--ink);stroke-width:1.4}
+.arq .tag-own-t{font-weight:800;font-size:12.5px;letter-spacing:.13em;fill:var(--ink)}
+/* sistemas externos */
+.arq .pick{fill:none;stroke:var(--accent);stroke-width:2.6}
+.arq .n-ext{fill:var(--paper-2);stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:6 5}
+
+/* ===== Leyenda y pie ===== */
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;font-weight:600;color:var(--body-2);margin-top:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:7px;vertical-align:-2px}
+.legend .k-kit{background:var(--card-ink)}
+.legend .k-own{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.legend .k-cli{background:var(--sky-soft);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.legend .k-acc{background:var(--accent)}
+.legend .k-ext{background:var(--paper-2);box-shadow:inset 0 0 0 1.5px var(--ink-2);border-radius:4px;outline:1.5px dashed var(--ink-2);outline-offset:-1.5px}
+.pie{font-size:15px;line-height:1.5;color:var(--body);margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.pie strong{color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+<figure class="dg" id="diagrama">
+  <div class="kick">Vista de pájaro · Planta de EPI10 en AWS</div>
+  <div class="ttl">Todo en una cuenta de AWS de EPI10: la gestión en una caja, los datos de salud en otra</div>
+
+<svg viewBox="0 0 1200 830" role="img" aria-labelledby="aws-t" class="arq">
+  <title id="aws-t">Arriba, Pedro de contabilidad, el equipo de EPI10 y Skilland. Dentro de la cuenta de AWS de EPI10, en España, tres bloques: Odoo 20 con licencia, la planta de casos de Skilland con los datos de salud, y las copias y el correo. Abajo, la licencia de Odoo y Anthropic como servicios externos.</title>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="arm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="ahm" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+
+  <!-- ACTORES -->
+  <rect class="pill" x="36" y="14" width="190" height="52" rx="26"/><text class="pt mid" x="131" y="47">Contabilidad</text>
+  <rect class="pill" x="450" y="14" width="280" height="52" rx="26"/><text class="pt mid" x="590" y="47">Equipo EPI10</text>
+  <rect class="pill" x="897" y="14" width="260" height="52" rx="26"/><text class="pt mid" x="1027" y="47">Skilland</text>
+  <path class="ln" d="M131,66 V164" marker-end="url(#ar)"/>
+  <text class="lab" x="143" y="128">factura</text>
+  <path class="ln" d="M590,66 V164" marker-end="url(#ar)"/>
+  <text class="lab" x="602" y="128">lleva los casos</text>
+  <path class="ln" d="M450,40 H280 V164" marker-end="url(#ar)"/>
+  <text class="lab" x="292" y="128">usa</text>
+  <path class="ln" d="M1027,66 V164" marker-end="url(#ar)"/>
+  <text class="lab" x="1039" y="128">mantiene</text>
+
+  <!-- FRONTERA: la cuenta de AWS de EPI10 -->
+  <rect class="srv" x="16" y="96" width="1168" height="590" rx="16"/>
+  <text class="zone end" x="1164" y="670">CUENTA AWS DE EPI10 · ESPAÑA</text>
+
+  <!-- ODOO (herramienta del cliente, con su licencia) -->
+  <rect class="n-cli" x="36" y="170" width="300" height="440" rx="14"/>
+  <text class="tt" x="60" y="214">Odoo 20</text>
+  <text class="st" x="60" y="242">Gestión, con licencia de EPI10</text>
+  <line class="hair" x1="60" y1="264" x2="312" y2="264"/>
+  <g class="it">
+    <circle class="dot" cx="66" cy="300" r="5"/><text x="84" y="306">Clientes y etapas</text>
+    <circle class="dot" cx="66" cy="346" r="5"/><text x="84" y="352">Contabilidad y facturas</text>
+    <circle class="dot" cx="66" cy="392" r="5"/><text x="84" y="398">EPI10 y Publiservic</text>
+    <circle class="dot" cx="66" cy="438" r="5"/><text x="84" y="444">Con la marca EPI10</text>
+    <circle class="dot" cx="66" cy="484" r="5"/><text x="84" y="490">Sin datos de salud</text>
+  </g>
+  <rect class="tag-own" x="60" y="548" width="196" height="34" rx="17"/><text class="tag-own-t mid" x="158" y="570">CAJA 1</text>
+
+  <!-- PLANTA DE CASOS (pieza propia) -->
+  <rect class="n-kit" x="420" y="170" width="340" height="440" rx="14"/>
+  <text class="tw" x="444" y="214">Planta de casos</text>
+  <text class="sw" x="444" y="242">Lo que construye Skilland</text>
+  <rect class="chip" x="444" y="270" width="292" height="52" rx="9"/><text class="cw" x="462" y="302">Una sola entrada</text>
+  <rect class="chip" x="444" y="334" width="292" height="52" rx="9"/><text class="cw" x="462" y="366">Orquestador de casos</text>
+  <rect class="chip acc" x="444" y="398" width="292" height="52" rx="9"/><text class="cw" x="462" y="430">Generador de informes</text>
+  <rect class="chip" x="444" y="462" width="292" height="52" rx="9"/><text class="cw" x="462" y="494">Datos de salud aparte</text>
+  <rect class="tag-kit" x="444" y="548" width="220" height="34" rx="17"/><text class="tag-kit-t mid" x="554" y="570">CAJA 2 · SALUD</text>
+
+  <!-- COPIAS Y CORREO (servicios de AWS montados para EPI10) -->
+  <rect class="n-own" x="890" y="170" width="274" height="440" rx="14"/>
+  <text class="tt" x="912" y="214">Copias y correo</text>
+  <text class="st" x="912" y="242">Servicios de AWS</text>
+  <line class="hair" x1="912" y1="264" x2="1142" y2="264"/>
+  <g class="it">
+    <circle class="dot" cx="918" cy="300" r="5"/><text x="936" y="306">Copia cada noche</text>
+    <circle class="dot" cx="918" cy="346" r="5"/><text x="936" y="352">Con la clave de EPI10</text>
+    <circle class="dot" cx="918" cy="392" r="5"/><text x="936" y="398">Correo del dominio</text>
+    <circle class="dot" cx="918" cy="438" r="5"/><text x="936" y="444">Aviso si sube el gasto</text>
+    <circle class="dot" cx="918" cy="484" r="5"/><text x="936" y="490">Nadie de fuera entra</text>
+  </g>
+  <rect class="tag-own" x="912" y="548" width="196" height="34" rx="17"/><text class="tag-own-t mid" x="1010" y="570">CIFRADO</text>
+
+  <!-- FLUJOS ENTRE BLOQUES -->
+  <path class="ln" d="M420,296 H342" marker-end="url(#ar)"/>
+  <text class="lab mid" x="378" y="282">anota</text>
+  <path class="ln" d="M336,424 H414" marker-end="url(#ar)"/>
+  <text class="lab mid" x="378" y="410">avisa</text>
+  <path class="ln" d="M760,296 H884" marker-end="url(#ar)"/>
+  <text class="lab mid" x="822" y="282">se copia</text>
+
+  <!-- EXTERNOS -->
+  <rect class="n-ext" x="60" y="722" width="252" height="92" rx="12"/>
+  <text class="pt" x="84" y="760">Odoo S.A.</text>
+  <text class="st" x="84" y="788">Licencia y versiones</text>
+  <rect class="n-ext" x="465" y="722" width="250" height="92" rx="12"/>
+  <text class="pt" x="489" y="760">Anthropic</text>
+  <text class="st" x="489" y="788">Redacta, sin nombres</text>
+  <path class="ln-d" d="M186,610 V716" marker-end="url(#arm)"/>
+  <text class="lab" x="198" y="644">comprueba</text>
+  <path class="ln-d" d="M590,610 V716" marker-end="url(#arm)"/>
+  <text class="lab" x="602" y="644">borradores</text>
+</svg>
+
+  <div class="legend">
+    <span><i class="k-kit"></i>Lo que hace Skilland</span>
+    <span><i class="k-cli"></i>Herramienta de EPI10</span>
+    <span><i class="k-own"></i>Montado para EPI10</span>
+    <span><i class="k-acc"></i>Donde están los datos de salud</span>
+    <span><i class="k-ext"></i>Servicio externo</span>
+  </div>
+  <p class="pie"><strong>Todo vive en una cuenta de AWS a nombre de EPI10, en España: Odoo en una caja y los datos de salud en otra.</strong> Las dos se copian cada noche, cifradas con la clave de EPI10. Skilland entra con un acceso limitado, y otro proveedor podría relevarlo sin tocar nada.</p>
+</figure>
+</body>
+</html>
