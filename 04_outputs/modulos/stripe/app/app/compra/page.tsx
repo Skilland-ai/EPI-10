@@ -37,7 +37,7 @@ export default async function PurchasePage({ searchParams }: { searchParams: Pro
   const finished = state === 'paid' || state === 'refunded';
   const verCaso = state === 'paid' && process.env.DEMO_GUIA_ACTIVA === 'true';
   return <>
-    <div className="demo-bar"><span className="status-dot" />Vista de demostración<span className="demo-bar__detail">Sin cobros reales</span></div>
+    <div className="demo-bar"><span className="status-dot" />Compra de prueba<span className="demo-bar__detail">Sin cobros reales</span></div>
     <header className="site-header shell"><Link href="/" prefetch={false} className="brand" aria-label="EPI10 Salud, inicio"><img src="/images/epi10-blue.png" alt="EPI10" width="132" height="47" /></Link><Link className="header-link" href="/" prefetch={false}>Volver a NutriWell <span aria-hidden="true">↗</span></Link></header>
     <main className="result-shell shell" id="contenido">
       <section className="result-card" aria-labelledby="result-title" data-payment-state={state}>
