@@ -1,5 +1,7 @@
 # Stripe — mockup de cobro EPI10
 
+> **Estado (29 nov 2026):** la demo de Vercel de abajo es histórica. Lo que está en uso es la portada y la web de compra de prueba del entorno de Aporta: operación en [`deploy-aporta/README.md`](deploy-aporta/README.md). El traspaso de Stripe a la cuenta de EPI10 está pendiente (CON-20).
+
 **Actualizado:** 2026-09-15. **Estado:** CLI conectado al sandbox EPI10 y acceso
 API comprobado. Producto, precio de 100 EUR e imagen creados y verificados.
 Checkout de pruebas creado y comprobado; pantalla de entrada publicada con acceso público en Vercel.
