@@ -11,6 +11,12 @@ aporta-epi10.com {
 		reverse_proxy epi10-puerta:8080
 	}
 
+	# La página de la puerta que se ve al salir de Odoo o del generador está en su subdominio y
+	# pide la fuente aquí: sin esta cabecera el navegador la bloquea (CORS) y sale la del sistema.
+	# Las fuentes son públicas, como el logo.
+	@fuentes path /fonts/*
+	header @fuentes Access-Control-Allow-Origin "*"
+
 	handle {
 		header {
 			Content-Security-Policy "default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"

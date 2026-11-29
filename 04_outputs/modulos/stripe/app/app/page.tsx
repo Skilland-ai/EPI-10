@@ -3,7 +3,7 @@ export const dynamic = 'force-dynamic';
 export default function Home() {
   return <>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
-    <div className="demo-bar"><span className="status-dot" />Vista de demostración<span className="demo-bar__detail">Sin cobros reales</span></div>
+    <div className="demo-bar"><span className="status-dot" />Compra de prueba<span className="demo-bar__detail">Sin cobros reales</span></div>
     <header className="site-header shell">
       <a href="#" className="brand" aria-label="EPI10 Salud, inicio"><img src="/images/epi10-blue.png" alt="EPI10" width="132" height="47" /></a>
       <nav className="main-nav" aria-label="Navegación principal"><a href="#incluye">Qué incluye</a><a href="#experiencia">La experiencia</a></nav>
