@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPI10 · Analítica de caminos (maqueta de concepto)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/web.css">
+</head>
+<body>
+<p class="cinta">Maqueta de concepto · vista interna para el equipo de EPI10 · las cifras de arriba son inventadas</p>
+<div class="cab"><div><a href="index.html"><img src="assets/img/epi10-blanco.png" alt="EPI10" height="26"></a><a href="index.html">Volver a la web</a></div></div>
+<main class="hoja">
+  <header>
+    <p class="sobre"><span class="marca"></span>Analítica de caminos</p>
+    <h1>Qué le preocupa a quien entra.</h1>
+    <p class="lead">Cada elección es un dato. No sabemos quién es la persona: solo qué camino siguió y dónde lo dejó.</p>
+  </header>
+
+  <div class="rej2">
+    <section class="tarjeta">
+      <h2>Primera elección</h2>
+      <p class="nota">Ejemplo inventado: 1.000 visitas en un mes.</p>
+      <div class="barras">
+        <div><span>Me preocupa algo concreto</span><i style="width:100%"></i><b>41 %</b></div>
+        <div><span>Vengo de la farmacia</span><i style="width:63%"></i><b>26 %</b></div>
+        <div><span>Qué es mi gemelo digital</span><i style="width:44%"></i><b>18 %</b></div>
+        <div><span>Ya tengo un test</span><i style="width:12%"></i><b>5 %</b></div>
+        <div><span>Se van sin elegir</span><i style="width:24%;background:var(--n2)"></i><b>10 %</b></div>
+      </div>
+    </section>
+    <section class="tarjeta">
+      <h2>Qué área miran</h2>
+      <p class="nota">Ejemplo inventado. Suma opciones pulsadas y texto libre ya clasificado por tema.</p>
+      <div class="barras">
+        <div><span>Descanso</span><i style="width:100%"></i><b>34 %</b></div>
+        <div><span>Energía y vitalidad</span><i style="width:71%"></i><b>24 %</b></div>
+        <div><span>Metabolismo</span><i style="width:47%"></i><b>16 %</b></div>
+        <div><span>Articulaciones</span><i style="width:38%"></i><b>13 %</b></div>
+        <div><span>Músculo y hueso</span><i style="width:24%"></i><b>8 %</b></div>
+        <div><span>Protección celular</span><i style="width:15%"></i><b>5 %</b></div>
+      </div>
+    </section>
+    <section class="tarjeta">
+      <h2>Hasta dónde llegan</h2>
+      <p class="nota">Ejemplo inventado. De cada 100 visitas.</p>
+      <div class="barras res">
+        <div><span>Eligen un camino</span><i style="width:90%"></i><b>90</b></div>
+        <div><span>Llegan al segundo paso</span><i style="width:58%"></i><b>58</b></div>
+        <div><span>Ven una fórmula</span><i style="width:37%"></i><b>37</b></div>
+        <div><span>Pulsan «Crear mi cuenta»</span><i style="width:9%"></i><b>9</b></div>
+      </div>
+    </section>
+    <section class="tarjeta">
+      <h2>Lo que no guardamos</h2>
+      <ul style="display:grid;gap:8px;margin-top:10px;font-size:15px;color:var(--tinta-2)">
+        <li>El texto que alguien escribe. Solo el tema en el que se clasifica.</li>
+        <li>Nombre, correo o dirección IP junto al camino.</li>
+        <li>Un identificador que siga a la persona entre visitas.</li>
+        <li>Nada de salud ligado a una persona: eso empieza en la cuenta, con consentimiento.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="tarjeta">
+    <h2>Tu sesión en esta maqueta</h2>
+    <p class="nota">Esto sí es real: los eventos que has generado al navegar. Se quedan en tu navegador.</p>
+    <div class="tabla-w"><table><thead><tr><th>Hora</th><th>Evento</th><th>Dato</th><th>Paso</th></tr></thead><tbody id="ev"></tbody></table></div>
+    <p style="margin-top:12px"><button class="btn" style="background:var(--azul);color:#fff" id="borra" type="button">Borrar mi sesión</button></p>
+  </section>
+</main>
+<script>
+(function(){var tb=document.getElementById("ev");
+ function pinta(){var l=[];try{l=JSON.parse(localStorage.getItem("epi10_eventos")||"[]");}catch(e){}
+  tb.innerHTML="";if(!l.length){tb.innerHTML='<tr><td colspan="4">Aún no hay eventos. Vuelve a la web y elige un camino.</td></tr>';return;}
+  l.forEach(function(e){var tr=document.createElement("tr");[e.t,e.tipo,e.dato,e.paso].forEach(function(v){var td=document.createElement("td");td.textContent=v;tr.appendChild(td);});tb.appendChild(tr);});}
+ document.getElementById("borra").onclick=function(){localStorage.removeItem("epi10_eventos");pinta();};pinta();})();
+</script>
+</body>
+</html>

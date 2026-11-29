@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPI10 · Crea tu cuenta (maqueta de concepto)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/web.css">
+</head>
+<body>
+<p class="cinta">Maqueta de concepto · aquí termina la web y empieza el portal de clientes · nada se envía</p>
+<div class="cab"><div><a href="index.html"><img src="assets/img/epi10-blanco.png" alt="EPI10" height="26"></a><a href="index.html">Volver a la web</a></div></div>
+<main class="hoja">
+  <header>
+    <p class="sobre"><span class="marca"></span>Tu espacio privado</p>
+    <h1>Guarda tu camino y sigue cuando quieras.</h1>
+    <p class="lead">La cuenta es gratuita. A partir de aquí, lo que nos cuentes de tu salud se queda en tu espacio privado.</p>
+    <p class="entendido" id="vienes" hidden></p>
+  </header>
+
+  <section class="p-puertas" aria-label="Qué quieres hacer">
+    <div class="puerta" data-puerta="orientacion"><svg class="ic" aria-hidden="true"><use href="#i-conversa"/></svg><p class="sobre">Sin test</p><h3>Una primera orientación</h3><p>Cinco minutos de preguntas guiadas y un punto de partida. Gratis.</p></div>
+    <div class="puerta" data-puerta="test"><svg class="ic" aria-hidden="true"><use href="#i-genetica"/></svg><p class="sobre">El camino completo</p><h3>Tu test y tu informe</h3><p>Lo pides desde tu cuenta. El pago es seguro y va a nombre de EPI10.</p></div>
+    <div class="puerta" data-puerta="tengo-test"><svg class="ic" aria-hidden="true"><use href="#i-libro"/></svg><p class="sobre">Sin repetir el test</p><h3>Ya tengo mi test</h3><p>Lo subes y un profesional te dice si podemos trabajar con él.</p></div>
+  </section>
+
+  <form class="form" onsubmit="return false">
+    <label for="correo">Tu correo</label>
+    <input id="correo" type="email" autocomplete="email" placeholder="nombre@correo.com">
+    <button class="btn" type="submit">Crear mi cuenta</button>
+    <p class="nota">Te enviamos un enlace para entrar. Sin contraseñas que recordar. El consentimiento se firma dentro, antes de cualquier pregunta de salud.</p>
+  </form>
+
+  <section class="sigue-portal">
+    <div class="tarjeta" style="display:grid;gap:10px">
+      <h2>Lo que encuentras dentro</h2>
+      <p>El portal de clientes tiene la misma línea que esta web y que tu informe: mismos colores, misma letra, mismas piezas. Dentro firmas el consentimiento, rellenas tus cuestionarios, subes o pides tu test, y cuando llega tu informe ves tu plan y tu suplementación.</p>
+      <p class="nota">Las dos imágenes son de la maqueta del portal v0.2 (17 nov, CON-578).</p>
+      <img src="assets/img/portal-cuenta-gratuita.jpg" alt="Maqueta del portal: cuenta gratuita con tres semáforos, dos hábitos y una fórmula sugerida">
+    </div>
+    <img src="assets/img/portal-mi-plan-movil.jpg" alt="Maqueta del portal en el móvil: Mi plan, con prioridades, hábitos de la semana y suplementación">
+  </section>
+</main>
+<script src="assets/iconos.js"></script>
+<script>
+(function(){var q=new URLSearchParams(location.search),p=q.get("puerta"),c=q.get("camino");
+ var el=p&&document.querySelector('[data-puerta="'+p+'"]');if(el)el.classList.add("puerta-sel");
+ if(c){var v=document.getElementById("vienes");v.hidden=false;v.textContent="Tu camino hasta aquí: "+c.split(".").join(" › ")+". El portal lo recibe y empieza por donde lo dejaste.";}
+})();
+</script>
+</body>
+</html>

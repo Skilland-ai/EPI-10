@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es" data-figura="mujer">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPI10 · Tu gemelo digital · Elige tu camino (maqueta de concepto)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/web.css">
+</head>
+<body>
+<a class="salta" href="#pregunta">Ir a la pregunta</a>
+<p class="cinta">Maqueta de concepto · 29 nov 2026 · textos, fórmulas y datos de ejemplo · <a href="analitica.html">Ver la analítica de caminos</a></p>
+
+<header id="portada" class="portada">
+  <div class="fondo" aria-hidden="true"><span></span><span></span><span></span></div>
+  <nav class="arriba" aria-label="Principal">
+    <img src="assets/img/epi10-blanco.png" alt="EPI10" height="30">
+    <div class="arriba-d">
+      <div class="conmuta" role="group" aria-label="Figura de la portada">
+        <button type="button" data-fig="mujer" aria-pressed="true">Ella</button>
+        <button type="button" data-fig="hombre" aria-pressed="false">Él</button>
+      </div>
+      <a class="enlace-portal" href="cuenta.html">Mi cuenta</a>
+    </div>
+  </nav>
+
+  <div class="portada-c">
+    <div class="portada-txt">
+      <p class="sobre claro"><span class="marca"></span>Tu gemelo digital · Prevención</p>
+      <h1>Entiéndete primero.<br>Después, cuídate con criterio.</h1>
+      <p class="lead">EPI10 une tu genética y tus hábitos en un perfil vivo: tu gemelo digital. Esta web no vende nada. Elige qué quieres saber y te lo contamos a tu ritmo.</p>
+    </div>
+
+    <div class="gemelos" aria-hidden="true">
+      <div class="fig yo" id="fig-yo"></div>
+      <div class="fig gem" id="fig-gem"></div>
+      <span class="scan"></span>
+      <span class="et et-yo">Tú</span>
+      <span class="et et-gem">Tu gemelo digital</span>
+    </div>
+
+    <div class="pregunta" id="pregunta">
+      <h2>¿Qué quieres conocer?</h2>
+      <div class="opciones inicio" role="group" aria-label="Elige un camino">
+        <button type="button" class="op" data-a="gemelo"><svg class="ic" aria-hidden="true"><use href="#i-capas"/></svg><span><strong>Qué es mi gemelo digital</strong><small>La idea, en un minuto</small></span></button>
+        <button type="button" class="op" data-a="preocupa"><svg class="ic" aria-hidden="true"><use href="#i-diana"/></svg><span><strong>Me preocupa algo concreto</strong><small>Descanso, energía, articulaciones…</small></span></button>
+        <button type="button" class="op" data-a="farmacia"><svg class="ic" aria-hidden="true"><use href="#i-bolsa"/></svg><span><strong>Vengo de la farmacia</strong><small>Me han hablado de EPI10</small></span></button>
+        <button type="button" class="op" data-a="tengo"><svg class="ic" aria-hidden="true"><use href="#i-genetica"/></svg><span><strong>Ya tengo un test genético</strong><small>Quiero sacarle partido</small></span></button>
+      </div>
+      <form id="libre" class="libre" autocomplete="off">
+        <label for="q">O cuéntanoslo con tus palabras</label>
+        <div class="campo">
+          <input id="q" name="q" type="text" maxlength="120" placeholder="Por ejemplo: duermo mal desde hace meses" enterkeyhint="send">
+          <button type="submit" aria-label="Enviar"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+        <p class="ia"><span class="chip-ia">IA</span>Te orienta un asistente de inteligencia artificial. Solo te lleva a contenido revisado por EPI10. No guarda lo que escribes.</p>
+        <p id="noentiendo" class="noentiendo" tabindex="-1" hidden>No estoy seguro de haberte entendido. Elige una de las cuatro opciones de arriba y seguimos desde ahí.</p>
+      </form>
+    </div>
+  </div>
+</header>
+
+<div id="barra" class="barra" hidden>
+  <ol id="migas" aria-label="Tu camino"></ol>
+  <div class="barra-d">
+    <label class="interruptor"><input type="checkbox" id="verpiezas"><span>Ver las piezas</span></label>
+    <button type="button" id="reinicia">Empezar de nuevo</button>
+  </div>
+</div>
+
+<main>
+  <div id="camino" class="camino"></div>
+  <p id="anuncio" class="solo-lector" aria-live="polite"></p>
+
+  <aside class="taller" aria-label="Cómo se ensambla esta página">
+    <h2>Lo que decide la IA</h2>
+    <p>Solo esto: qué piezas del catálogo y en qué orden. Los textos son del equipo de EPI10 y el diseño es de las piezas. Si la IA falla, se usa el camino ya preparado.</p>
+    <pre id="spec" tabindex="0"></pre>
+  </aside>
+</main>
+
+<footer class="pie">
+  <img src="assets/img/epi10-azul.png" alt="EPI10" height="22">
+  <p>Información de bienestar. No es un diagnóstico ni sustituye a tu médico. Los complementos alimenticios no sustituyen a una dieta variada y equilibrada.</p>
+  <p class="nota">Maqueta de concepto de Skilland para EPI10 Salud. Aquí encajarán la fotografía y los modelos de InOcean y de Arantxa, y las fichas del catálogo, cuando lleguen.</p>
+</footer>
+
+<script src="assets/iconos.js"></script>
+<script src="assets/figuras.js"></script>
+<script src="assets/caminos.js"></script>
+<script src="assets/motor.js"></script>
+</body>
+</html>

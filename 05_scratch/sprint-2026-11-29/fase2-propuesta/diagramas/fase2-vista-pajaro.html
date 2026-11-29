@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TÍTULO CORTO}} · vista de pájaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- Sora desde Google Fonts para verlo en el navegador; render.sh usa las fuentes locales de la skill. -->
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens Skilland (claro) ===== */
+:root{
+  --ink:#0B1B3D; --ink-2:#1F4171; --body:#23304F; --body-2:#46506A; --muted:#68718A;
+  --sky:#4DA9D9; --sky-soft:#D6E8F2;
+  --accent:#D5A749; --accent-ink:#8A6A1E;
+  --paper:#FFFFFF; --paper-2:#F4F5F8; --rule:#E1E5EC; --hair:rgba(11,27,61,.18);
+  --card-ink:#0B1B3D; --card-ink-sub:#B6C4DE;
+  --font:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+/* ===== Tokens Skilland (oscuro) ===== */
+:root[data-theme="dark"]{
+  --ink:#E8EDF7; --ink-2:#B6C4DE; --body:#D3DBEC; --body-2:#B6C4DE; --muted:#A8B6D0;
+  --sky:#6BB8E2; --sky-soft:#1B3355;
+  --accent:#E2BC6A; --accent-ink:#E2BC6A;
+  --paper:#0B1B3D; --paper-2:#11254D; --rule:#24396A; --hair:rgba(255,255,255,.18);
+  --card-ink:#1F4171; --card-ink-sub:#C9D3E8;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#E8EDF7; --ink-2:#B6C4DE; --body:#D3DBEC; --body-2:#B6C4DE; --muted:#A8B6D0;
+    --sky:#6BB8E2; --sky-soft:#1B3355;
+    --accent:#E2BC6A; --accent-ink:#E2BC6A;
+    --paper:#0B1B3D; --paper-2:#11254D; --rule:#24396A; --hair:rgba(255,255,255,.18);
+    --card-ink:#1F4171; --card-ink-sub:#C9D3E8;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper-2);font-family:var(--font);-webkit-font-smoothing:antialiased}
+body{padding:24px}
+
+/* ===== Marco de la figura ===== */
+.dg{max-width:1200px;margin:0 auto;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:22px 22px 18px}
+.dg .kick{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.dg .kick::before{content:"";width:24px;height:4px;background:var(--accent)}
+.dg .ttl{font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:8px 0 16px;line-height:1.2}
+.dg svg{display:block;width:100%;height:auto}
+
+/* ===== Componentes SVG ===== */
+.arq{font-family:var(--font)}
+.arq .mid{text-anchor:middle}
+.arq .end{text-anchor:end}
+/* actores */
+.arq .pill{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.arq .pt{font-weight:600;font-size:18px;fill:var(--ink)}
+/* flechas */
+.arq .ln{fill:none;stroke:var(--ink);stroke-width:2.2}
+.arq .ln-d{fill:none;stroke:var(--ink-2);stroke-width:1.8;stroke-dasharray:6 5}
+.arq .ah{fill:var(--ink)} .arq .ahm{fill:var(--ink-2)}
+.arq .lab{font-weight:600;font-size:14px;fill:var(--ink-2)}
+.arq .lab-bg{fill:var(--paper)} /* rect opcional bajo una etiqueta que tenga que cruzar una línea */
+/* fronteras */
+.arq .zone{font-weight:800;font-size:13px;letter-spacing:.14em;fill:var(--ink-2)}
+.arq .srv{fill:none;stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:7 6}
+/* tarjeta clara (a medida) */
+.arq .n-own{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+/* tarjeta del cliente (sus datos o su herramienta) */
+.arq .n-cli{fill:var(--sky-soft);stroke:var(--ink);stroke-width:1.6}
+.arq .tt{font-weight:700;font-size:27px;letter-spacing:-.02em;fill:var(--ink)}
+.arq .st{font-weight:500;font-size:14.5px;fill:var(--body-2)}
+.arq .hair{stroke:var(--hair);stroke-width:1.2}
+.arq .it{font-weight:500;font-size:16.5px;fill:var(--body)}
+.arq .dot{fill:var(--accent)}
+/* tarjeta oscura (pieza propia, kit) */
+.arq .n-kit{fill:var(--card-ink)}
+.arq .tw{font-weight:700;font-size:25px;letter-spacing:-.02em;fill:#fff}
+.arq .sw{font-weight:500;font-size:14px;fill:var(--card-ink-sub)}
+.arq .chip{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.28);stroke-width:1.2}
+.arq .chip.acc{fill:rgba(213,167,73,.1);stroke:var(--accent);stroke-width:2.2}
+.arq .cw{font-weight:500;font-size:15.5px;fill:#fff}
+/* etiquetas de propiedad */
+.arq .tag-kit{fill:var(--accent)}
+.arq .tag-kit-t{font-weight:800;font-size:12.5px;letter-spacing:.13em;fill:#0B1B3D}
+.arq .tag-own{fill:none;stroke:var(--ink);stroke-width:1.4}
+.arq .tag-own-t{font-weight:800;font-size:12.5px;letter-spacing:.13em;fill:var(--ink)}
+/* sistemas externos */
+.arq .pick{fill:none;stroke:var(--accent);stroke-width:2.6}
+.arq .n-ext{fill:var(--paper-2);stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:6 5}
+
+/* ===== Leyenda y pie ===== */
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;font-weight:600;color:var(--body-2);margin-top:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:7px;vertical-align:-2px}
+.legend .k-kit{background:var(--card-ink)}
+.legend .k-own{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.legend .k-cli{background:var(--sky-soft);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.legend .k-acc{background:var(--accent)}
+.legend .k-ext{background:var(--paper-2);box-shadow:inset 0 0 0 1.5px var(--ink-2);border-radius:4px;outline:1.5px dashed var(--ink-2);outline-offset:-1.5px}
+.pie{font-size:15px;line-height:1.5;color:var(--body);margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.pie strong{color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+<!--
+  PLANTILLA · Diagrama de arquitectura a vista de pájaro (Skilland)
+  - Lienzo SVG de 1200 de ancho. Rejilla: márgenes de 16, columnas de 3 tarjetas (x=36, 420, 890 en el ejemplo).
+  - Sustituye los {{...}}. Borra los componentes que no uses. Máximo 6-8 cajas en total.
+  - Clases de tarjeta: n-own (a medida, blanca), n-cli (del cliente o de terceros que él usa, azul cielo),
+    n-kit (pieza propia de Skilland, oscura, con chips), n-ext (sistema externo, discontinua).
+  - Cada flecha lleva una etiqueta de 1-2 palabras (.lab). Deja al menos 80 px de hueco entre tarjetas para la etiqueta.
+  - Renderiza con: scripts/render.sh <este-fichero.html>
+-->
+<figure class="dg" id="diagrama">
+  <div class="kick">Vista de pájaro · EPI10 · fase 2</div>
+  <div class="ttl">La web informa, el portal guarda la salud y el orquestador mueve el trabajo</div>
+<svg viewBox="0 0 1200 830" role="img" aria-labelledby="dg-t" class="arq">
+  <title id="dg-t">Cuatro piezas en la cuenta de AWS de EPI10: web pública, portal de clientes, orquestador y Odoo. Los datos de salud se quedan en el portal.</title>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="arm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="ahm" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="pill" x="50" y="14" width="200" height="52" rx="26"/><text class="pt mid" x="150" y="47">Visitante</text>
+  <rect class="pill" x="350" y="14" width="200" height="52" rx="26"/><text class="pt mid" x="450" y="47">Cliente</text>
+  <rect class="pill" x="940" y="14" width="220" height="52" rx="26"/><text class="pt mid" x="1050" y="47">Equipo EPI10</text>
+  <path class="ln" d="M150,66 V164" marker-end="url(#ar)"/><text class="lab" x="162" y="128">explora</text>
+  <path class="ln" d="M450,66 V164" marker-end="url(#ar)"/><text class="lab" x="462" y="128">entra</text>
+  <path class="ln" d="M1050,66 V164" marker-end="url(#ar)"/><text class="lab" x="1062" y="128">trabaja</text>
+  <rect class="srv" x="14" y="96" width="1172" height="590" rx="16"/>
+  <text class="zone end" x="1166" y="670">CUENTA DE AWS DE EPI10 · CADA PIEZA EN SU CAJA</text>
+<rect class="n-own" x="30" y="170" width="240" height="440" rx="14"/>
+<text class="tt" x="52" y="214">Web pública</text>
+<text class="st" x="52" y="242">Informa, no vende</text>
+<line class="hair" x1="52" y1="264" x2="248" y2="264"/>
+<g class="it"><circle class="dot" cx="58" cy="300" r="5"/><text x="74" y="306">Elige tu camino</text><circle class="dot" cx="58" cy="346" r="5"/><text x="74" y="352">Piezas que monta IA</text><circle class="dot" cx="58" cy="392" r="5"/><text x="74" y="398">Fichas de fórmulas</text><circle class="dot" cx="58" cy="438" r="5"/><text x="74" y="444">Analítica anónima</text></g>
+<rect class="tag-own" x="52" y="548" width="196" height="34" rx="17"/><text class="tag-own-t mid" x="150" y="570">SIN DATOS DE SALUD</text>
+<rect class="n-own" x="330" y="170" width="240" height="440" rx="14"/>
+<text class="tt" x="352" y="214">Portal</text>
+<text class="st" x="352" y="242">Espacio del cliente</text>
+<line class="hair" x1="352" y1="264" x2="548" y2="264"/>
+<g class="it"><circle class="dot" cx="358" cy="300" r="5"/><text x="374" y="306">Consentimiento</text><circle class="dot" cx="358" cy="346" r="5"/><text x="374" y="352">Cuestionarios</text><circle class="dot" cx="358" cy="392" r="5"/><text x="374" y="398">Informe y plan</text><circle class="dot" cx="358" cy="438" r="5"/><text x="374" y="444">Suplementación</text></g>
+<rect class="tag-kit" x="352" y="548" width="196" height="34" rx="17"/><text class="tag-kit-t mid" x="450" y="570">DATOS DE SALUD</text>
+<rect class="n-kit" x="630" y="170" width="240" height="440" rx="14"/>
+<text class="tw" x="652" y="214">Orquestador</text>
+<text class="sw" x="652" y="242">Mueve las tareas</text>
+<rect class="chip" x="652" y="270" width="196" height="52" rx="9"/><text class="cw" x="668" y="302">Casos y tareas</text>
+<rect class="chip" x="652" y="334" width="196" height="52" rx="9"/><text class="cw" x="668" y="366">Cobros</text>
+<rect class="chip" x="652" y="398" width="196" height="52" rx="9"/><text class="cw" x="668" y="430">Generador informes</text>
+<rect class="chip" x="652" y="462" width="196" height="52" rx="9"/><text class="cw" x="668" y="494">Avisos por correo</text>
+<text class="sw" x="652" y="572">Ya construido en la fase 1</text>
+<rect class="n-cli" x="930" y="170" width="240" height="440" rx="14"/>
+<text class="tt" x="952" y="214">Odoo</text>
+<text class="st" x="952" y="242">Gestión de la empresa</text>
+<line class="hair" x1="952" y1="264" x2="1148" y2="264"/>
+<g class="it"><circle class="dot" cx="958" cy="300" r="5"/><text x="974" y="306">Casos del equipo</text><circle class="dot" cx="958" cy="346" r="5"/><text x="974" y="352">Clientes y pedidos</text><circle class="dot" cx="958" cy="392" r="5"/><text x="974" y="398">Contabilidad</text></g>
+<rect class="tag-own" x="952" y="548" width="196" height="34" rx="17"/><text class="tag-own-t mid" x="1050" y="570">SIN DATOS DE SALUD</text>
+
+  <path class="ln" d="M270,296 H324" marker-end="url(#ar)"/><text class="lab mid" x="300" y="282">cuenta</text>
+  <path class="ln" d="M570,296 H624" marker-end="url(#ar)"/><text class="lab mid" x="600" y="282">avisa</text>
+  <path class="ln" d="M870,296 H924" marker-end="url(#ar)"/><text class="lab mid" x="900" y="282">tareas</text>
+  <rect class="n-ext" x="30" y="722" width="240" height="92" rx="12"/>
+  <text class="pt" x="52" y="760">Modelo de IA</text><text class="st" x="52" y="788">Solo elige piezas</text>
+  <path class="ln-d" d="M150,610 V716" marker-end="url(#arm)"/><text class="lab" x="162" y="650">consulta</text>
+  <rect class="n-ext" x="630" y="722" width="240" height="92" rx="12"/>
+  <text class="pt" x="652" y="760">Stripe de EPI10</text><text class="st" x="652" y="788">Cobra a su nombre</text>
+  <path class="ln-d" d="M690,610 V716" marker-end="url(#arm)"/><text class="lab" x="702" y="650">cobra</text>
+</svg>
+  <div class="legend">
+    <span><i class="k-own"></i>Nuevo en la fase 2</span>
+    <span><i class="k-kit"></i>Ya construido</span>
+    <span><i class="k-cli"></i>Odoo de EPI10</span>
+    <span><i class="k-acc"></i>Datos de salud</span>
+    <span><i class="k-ext"></i>Servicio externo</span>
+  </div>
+  <p class="pie"><strong>Los datos de salud se quedan en el portal: ni la web ni Odoo los reciben.</strong> Todo vive en la cuenta de AWS de EPI10, cada pieza en su caja.</p>
+</figure>
+</body>
+</html>
